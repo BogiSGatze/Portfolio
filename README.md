@@ -6,6 +6,12 @@ An interactive portfolio built as a small retro operating system. It opens on a 
 
 ![BOGI.OS desktop](desktop.png)
 
+## Try the demo
+
+1. Open the live site and enter the desktop from the CRT intro.
+2. Open **Projects** to see the case studies, or open **Terminal** to explore the command-driven interface.
+3. Drag a window on desktop, then try the same project in a narrow viewport to see how the layout changes.
+
 ## About
 
 I wanted the site to feel more like something you can explore than a conventional portfolio page. The result mixes early-web nostalgia, vaporwave colours, and desktop UI patterns with a modern React stack.
@@ -35,21 +41,25 @@ Highlights:
 
 ## Run locally
 
+Use Node.js 20 (the version used by CI) and npm.
+
 ```bash
 git clone https://github.com/BogiSGatze/Portfolio.git
 cd Portfolio
-npm install
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-For a production build:
+To verify changes locally:
 
 ```bash
+npm run lint
 npm run build
-npm start
 ```
+
+Run `npm start` after a successful build to preview production locally. [GitHub Actions](https://github.com/BogiSGatze/Portfolio/actions/workflows/ci.yml) runs the production build on pull requests and pushes to `main`.
 
 ## Project layout
 
