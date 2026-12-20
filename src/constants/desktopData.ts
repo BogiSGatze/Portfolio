@@ -31,6 +31,7 @@ export interface Project {
   desc: string;
   /** Main project image/thumbnail */
   image?: string;
+  screenshots?: { src: string; label: string }[];
   /** Link to GitHub repository */
   githubUrl?: string;
   /** Link to live website */
@@ -171,11 +172,15 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://debate-duel-905db.web.app',
   },
   {
-    file: 'library_app.cs',
-    name: 'Library App (in development)',
-    tech: ['Kotlin', 'XML', 'Firebase'],
-    desc: 'An Android library management app built with Kotlin and modern architecture components. Users can organize books into customizable shelves, track reading history, rate titles by mood, add personal notes, and scan barcodes for quick entry. Includes reading analytics and challenge tracking - because if you are going to hoard books, you might as well visualize it properly.',
-    image: '/projects/Essential-Books.jpg',
+    file: 'nostradamus.js',
+    name: 'Nostradamus',
+    tech: ['Android', 'JavaScript', 'SQLite', 'DeepSeek'],
+    desc: 'When should I run the washing machine? I built Nostradamus to answer that question on a wall-mounted Android tablet. It combines live solar production, battery charge and household energy use with weather forecasts to suggest the best time to run appliances. Say “Hey Nostradamus” in English, German or Hungarian and the AI assistant transcribes your question on the tablet, sends the text to DeepSeek and reads the answer aloud.',
+    screenshots: [
+      { src: '/projects/nostradamus-hub.png', label: 'Dashboard' },
+      { src: '/projects/nostradamus-forecast.png', label: 'Solar forecast' },
+      { src: '/projects/nostradamus-history.png', label: 'Energy history' },
+    ],
   }
 ];
 

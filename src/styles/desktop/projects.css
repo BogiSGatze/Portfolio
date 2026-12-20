@@ -300,3 +300,30 @@
   }
 }
 
+
+.project-screenshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--black);
+  border-bottom: 3px solid var(--black);
+}
+
+.project-screenshots a:first-child {
+  grid-column: 1 / -1;
+}
+
+.project-screenshots a {
+  cursor: zoom-in;
+}
+
+.project-screenshots a:is(:hover, :focus-visible) {
+  outline: 3px solid var(--black);
+  outline-offset: -4px;
+}
+
+.project-screenshots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

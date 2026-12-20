@@ -36,19 +36,30 @@ export default function ProjectsWindow({ closeWin }: ProjectsWindowProps) {
           {PROJECTS.map((project, idx) => (
             <div key={idx} className="project-card">
               {/* Project Image */}
-              <div className="project-card-image">
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.name}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    sizes="(max-width: 768px) 100vw, 300px"
-                  />
-                ) : (
-                  <div className="project-card-placeholder">&#128187;</div>
-                )}
-              </div>
+              {project.screenshots?.length ? (
+                <div className="project-screenshots">
+                  {project.screenshots.map(({ src, label }) => (
+                    <a key={src} href={src} target="_blank" rel="noopener noreferrer"
+                      title={label + ' (opens full size)'}>
+                      <Image src={src} alt={project.name + ' ' + label} width={1280} height={800} />
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <div className="project-card-image">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.name}
+                      fill
+                      style={{ objectFit: 'cover' }}
+                      sizes="(max-width: 768px) 100vw, 300px"
+                    />
+                  ) : (
+                    <div className="project-card-placeholder">&#128187;</div>
+                  )}
+                </div>
+              )}
 
               {/* Project Info */}
               <div className="project-card-content">
